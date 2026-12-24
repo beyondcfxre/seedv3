@@ -1,0 +1,1 @@
+var e=[`up`,`right`,`down`,`left`];function t(t,n=Math.random){let r=[];for(let i=0;i<t;i++){let t=e.filter(e=>e!==r[i-1]);r.push(t[Math.floor(n()*t.length)])}return r}function n(e,t,n){return e[t.length]===n?t.length+1===e.length?`done`:`next`:`wrong`}export{n,t as r,e as t};

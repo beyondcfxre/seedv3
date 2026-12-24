@@ -1,0 +1,50 @@
+<!--
+  @SEED_LICENSE_HEADER
+  Copyright (c) 2025 SEED Project. All rights reserved.
+
+  This software is proprietary and confidential.
+  Unauthorized copying of this file, via any medium is strictly prohibited.
+  Use is subject to license terms and written authorization from SLANTING STUDIOS.
+-->
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<meta charset="utf-8">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
+	<title>Advent Calendar</title>
+</head>
+
+<body>
+	<section class="board hidden" id="board">
+		<header class="header">
+			<div class="heading">
+				<h1 class="title" id="title"></h1>
+				<p class="error" id="error"></p>
+			</div>
+
+			<div class="actions">
+				<p class="countdown" id="countdown">
+					<span class="countdown-label" id="countdownLabel"></span>
+					<span class="countdown-time" id="countdownTime"></span>
+				</p>
+
+				<button type="button" class="close" id="close">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M18 6 6 18" />
+						<path d="m6 6 12 12" />
+					</svg>
+				</button>
+			</div>
+		</header>
+
+		<div class="grid" id="grid"></div>
+	</section>
+
+	<script src="js/script.js"></script>
+</body>
+
+</html>

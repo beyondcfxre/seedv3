@@ -1,0 +1,1 @@
+import{Ar as e,Cr as t,Dr as n,Er as r,Mr as i,Nr as a,Or as o,Pr as s,Sr as c,Tr as l,jr as u,kr as d,wr as f,xr as p}from"./index-Dth1_32w.js";var m={hat:n,shoes:c,bottom:a,accessory:l,gloves:o,ears:e,top:t,bag:s,glasses:d,left_wrist:p,right_wrist:u,mask:r,kevlar:i,"Sous-Vêtement":t,Calque:t,Ensembles:f},h=e=>e&&m[e]||null;export{h as t};

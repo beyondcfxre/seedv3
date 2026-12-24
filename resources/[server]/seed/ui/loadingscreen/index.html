@@ -1,0 +1,121 @@
+<!--
+  @SEED_LICENSE_HEADER
+  Copyright (c) 2025 SEED Project. All rights reserved.
+
+  This software is proprietary and confidential.
+  Unauthorized copying of this file, via any medium is strictly prohibited.
+  Use is subject to license terms and written authorization from SLANTING STUDIOS.
+-->
+
+<!DOCTYPE html>
+<html lang="fr" class="notranslate" translate="no">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>LoadingScreen</title>
+    <script>
+        (function () {
+            var data = window.nuiHandoverData || {};
+            var ui = data.ui;
+            var root = document.documentElement;
+            if (ui === 'panel') {
+                root.classList.add('ui-panel');
+                if (typeof data.color === 'string' && CSS.supports('color', data.color)) {
+                    root.style.setProperty('--brand', data.color);
+                }
+            } else {
+                root.classList.add('ui-classic', ui === 'stages' ? 'ui-stages' : 'ui-plain');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div id="bg">
+            <video id="loading-video" loop playsinline hidden></video>
+        </div>
+        <div id="mask"></div>
+        <div id="scrim"></div>
+
+        <img id="logo" alt="Logo" hidden>
+        <h1 class="enable_music"></h1>
+
+        <div class="loading-container" id="stages">
+            <div class="loading-labels">
+                <div id="INIT_BEFORE_MAP_LOADED-label" class="color-first">Pré-chargement</div>
+                <div id="MAP-label" class="color-second">Map</div>
+                <div id="INIT_AFTER_MAP_LOADED-label" class="color-third">Initialisation</div>
+                <div id="INIT_SESSION-label" class="color-fourth">Session</div>
+            </div>
+            <div class="loading-bar-container">
+                <div id="INIT_BEFORE_MAP_LOADED-bar" class="loading-bar bgcolor-first"></div>
+                <div id="MAP-bar" class="loading-bar bgcolor-second"></div>
+                <div id="INIT_AFTER_MAP_LOADED-bar" class="loading-bar bgcolor-third"></div>
+                <div id="INIT_SESSION-bar" class="loading-bar bgcolor-fourth"></div>
+            </div>
+        </div>
+
+        <section id="panel">
+            <div class="head">
+                <div class="status">
+                    <svg class="spinner" viewBox="0 0 48 48" aria-hidden="true">
+                        <circle class="spinner__track" cx="24" cy="24" r="21.5" />
+                        <circle class="spinner__arc" cx="24" cy="24" r="21.5" />
+                    </svg>
+                    <p class="status__label">Chargement en cours...</p>
+                </div>
+                <p class="pct" id="pct">0%</p>
+            </div>
+
+            <div class="bar">
+                <div class="bar__fill" id="fill"></div>
+            </div>
+
+            <div class="foot">
+                <div class="tip" id="tip"></div>
+
+                <button class="mute" id="mute" type="button">
+                    <span class="mute__group">
+                        <span class="mute__icon" aria-hidden="true">
+                            <svg class="mute__glyph mute__glyph--cut" viewBox="-2.5 -76.2 103.7 87">
+                                <mask id="ls-mute-cut" maskUnits="userSpaceOnUse" x="-2.5" y="-76.2" width="103.7"
+                                    height="87">
+                                    <rect x="-2.5" y="-76.2" width="103.7" height="87" fill="#fff" />
+                                    <path
+                                        d="M68.6035 6.39648C71.8262 9.57031 77.0508 9.57031 80.1758 6.29883C83.3008 3.125 83.252-1.95312 80.127-5.17578L13.4766-71.7773C10.3027-74.9512 5.07812-74.9512 1.9043-71.7773C-1.2207-68.6523-1.2207-63.3789 1.9043-60.2539Z"
+                                        fill="#000" />
+                                </mask>
+                                <path
+                                    d="M20.5078-19.1895L31.25-19.1895C31.4941-19.1895 31.7871-19.0918 32.0312-18.8965L48.9746-3.66211C51.0742-1.85547 52.5879-1.02539 54.5898-1.02539C57.2754-1.02539 59.3262-2.97852 59.3262-5.71289L59.3262-64.4531C59.3262-67.1387 57.2754-69.3848 54.4922-69.3848C52.4902-69.3848 51.2695-68.5059 48.9746-66.4551L32.0312-51.5137C31.7871-51.3184 31.4941-51.2207 31.25-51.2207L20.5078-51.2207C14.8926-51.2207 12.0605-48.3398 12.0605-42.2852L12.0605-28.0762C12.0605-22.0703 14.8926-19.1895 20.5078-19.1895ZM20.8496-25.5371C19.5312-25.5371 18.8965-26.1719 18.8965-27.4902L18.8965-42.9199C18.8965-44.1895 19.5312-44.873 20.8496-44.873L33.1055-44.873C34.082-44.873 34.8145-45.0195 35.6934-45.8496L51.5137-60.2051C51.6602-60.3516 51.8555-60.4492 52.0508-60.4492C52.3438-60.4492 52.5391-60.2539 52.5391-59.9609L52.5391-10.498C52.5391-10.1562 52.3438-9.96094 52.0996-9.96094C51.8555-9.96094 51.6602-10.0586 51.5137-10.2539L35.6934-24.5605C34.8145-25.3418 34.082-25.5371 33.1055-25.5371Z"
+                                    mask="url(#ls-mute-cut)" />
+                                <path
+                                    d="M72.0215 2.97852C73.3398 4.29688 75.4883 4.29688 76.7578 2.97852C78.0273 1.66016 78.0762-0.439453 76.7578-1.75781L10.0586-68.4082C8.74023-69.6777 6.5918-69.7266 5.27344-68.4082C4.00391-67.1387 4.00391-64.8926 5.27344-63.623Z" />
+                            </svg>
+                            <svg class="mute__glyph mute__glyph--resume" viewBox="-2.5 -76.2 103.7 87">
+                                <path
+                                    d="M86.2305-8.88672C87.8418-7.8125 89.8438-8.1543 91.0156-9.86328C95.8984-16.6504 98.7305-25.8789 98.7305-35.2539C98.7305-44.6289 95.9473-53.9551 91.0156-60.6445C89.8438-62.3535 87.8418-62.6953 86.2305-61.6211C84.6191-60.5469 84.3262-58.4961 85.5957-56.6895C89.6484-50.9277 91.9434-43.1641 91.9434-35.2539C91.9434-27.3438 89.5508-19.6289 85.5957-13.8184C84.375-12.0117 84.6191-9.96094 86.2305-8.88672Z" />
+                                <path
+                                    d="M71.582-18.7988C73.0469-17.8223 75.0977-18.1152 76.2695-19.8242C79.1992-23.7305 80.9082-29.4922 80.9082-35.2539C80.9082-41.0156 79.1992-46.7285 76.2695-50.6836C75.0977-52.3926 73.0469-52.6855 71.582-51.6602C69.8242-50.4395 69.5312-48.291 70.8984-46.4844C72.9492-43.7012 74.1211-39.4531 74.1211-35.2539C74.1211-31.0547 72.9004-26.8555 70.8984-24.0234C69.5801-22.168 69.8242-20.0684 71.582-18.7988Z" />
+                                <path
+                                    d="M20.5078-19.1895L31.2012-19.1895C31.4941-19.1895 31.7871-19.0918 31.9824-18.8965L48.9746-3.66211C51.0254-1.85547 52.5879-1.02539 54.5898-1.02539C57.2266-1.02539 59.3262-2.97852 59.3262-5.71289L59.3262-64.4531C59.3262-67.1387 57.2266-69.3848 54.4922-69.3848C52.4902-69.3848 51.2207-68.5059 48.9746-66.4551L31.9824-51.5137C31.7871-51.3184 31.4941-51.2207 31.2012-51.2207L20.5078-51.2207C14.8438-51.2207 12.0605-48.3398 12.0605-42.2852L12.0605-28.0762C12.0605-22.0703 14.8926-19.1895 20.5078-19.1895ZM20.8008-25.5371C19.5312-25.5371 18.8477-26.1719 18.8477-27.4902L18.8477-42.9199C18.8477-44.1895 19.5312-44.873 20.8008-44.873L33.1055-44.873C34.0332-44.873 34.7656-45.0195 35.6445-45.8496L51.5137-60.2051C51.6602-60.3516 51.8555-60.4492 52.0508-60.4492C52.2949-60.4492 52.4902-60.2539 52.4902-59.9609L52.4902-10.498C52.4902-10.1562 52.2949-9.96094 52.0508-9.96094C51.8555-9.96094 51.6602-10.0586 51.5137-10.2539L35.6445-24.5605C34.7656-25.3418 34.0332-25.5371 33.1055-25.5371Z" />
+                            </svg>
+                        </span>
+                        <span class="mute__label" id="mute-label">Couper la musique</span>
+                    </span>
+                    <kbd class="mute__key">Espace</kbd>
+                </button>
+            </div>
+        </section>
+
+        <audio id="music" loop></audio>
+    </header>
+
+    <script src="js/stages.js"></script>
+    <script src="js/panel.js"></script>
+    <script src="js/loadingscreen.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!--
+  @SEED_LICENSE_HEADER
+  Copyright (c) 2025 SEED Project. All rights reserved.
+  
+  This software is proprietary and confidential.
+  Unauthorized copying of this file, via any medium is strictly prohibited.
+  Use is subject to license terms and written authorization from SLANTING STUDIOS.
+-->
+
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no">
+    <head>
+        <title>Wagner event</title>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <div id="video-container"></div>
+        <div id="countdown">
+            <div id="values-container">
+                <p class="values"></p>
+                <p class="defaultValues">00:00:00</p>
+            </div>
+        </div>
+        
+        <div id="zombie-counter" class="zombie-kill">
+            <img src="necklace.png" alt="Tête de zombie">
+            <p id="kill-number" class="counter">0</p>
+        </div>
+
+        <div id="purge-counter" class="zombie-kill">
+            <img src="necklace_purge.png" alt="Plaques de la purge">
+            <p id="purge-kill-number" class="counter">0</p>
+        </div>
+
+        <script src="js/easytimer.min.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+</html>

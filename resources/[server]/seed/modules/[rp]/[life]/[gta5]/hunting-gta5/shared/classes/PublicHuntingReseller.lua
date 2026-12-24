@@ -1,0 +1,43 @@
+--[[
+@SEED_LICENSE_HEADER
+Copyright (c) 2025 SEED Project. All rights reserved.
+
+This software is proprietary and confidential.
+Unauthorized copying of this file, via any medium is strictly prohibited.
+Use is subject to license terms and written authorization from SLANTING STUDIOS.
+]]
+
+local m = iAm('hunting-gta5')
+
+local worldEditorMod = Modules.Get('world-editor')
+
+local PublicHuntingReseller = Class.Define('PublicHuntingReseller', { extends = worldEditorMod.WorldNode, manual = true })
+
+function PublicHuntingReseller.GetEditorFields()
+    return {
+        {
+            name = 'npc',
+            label = 'editor_label_slaughterhouse',
+            type = 'node',
+            nodeType = 'npcs',
+        },
+        {
+            name = 'blip',
+            label = 'blip',
+            type = 'node',
+            nodeType = 'blips',
+            optional = true,
+        },
+    }
+end
+
+function PublicHuntingReseller.GetEditorProperties()
+    return {
+        label = i18n('node_type_hunting_resellers_label'),
+        icon = 'pets',
+        description = i18n('node_type_hunting_resellers_description')
+    }
+end
+
+m.PublicHuntingReseller = PublicHuntingReseller
+worldEditorMod.RegisterNodeType('hunting-resellers', PublicHuntingReseller)

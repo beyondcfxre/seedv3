@@ -1,0 +1,9 @@
+{
+  "primary": "#7365F0",
+  "primary-dark": "#272351",
+  "game_color_code": "~p~",
+  "hud": "unity_kids",
+  "branding": "unity",
+  "hud-health": "#9D4DFF",
+  "emote": "#7365F0"
+}

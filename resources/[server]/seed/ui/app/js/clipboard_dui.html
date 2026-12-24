@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+</head>
+<body>
+    <script>
+        let pending = null;
+
+        const tryCopy = () => {
+            if (!pending) {
+                return;
+            }
+
+            const textArea = document.createElement('textarea');
+            textArea.textContent = pending.text;
+            document.body.appendChild(textArea);
+
+            textArea.focus();
+            textArea.select();
+
+            const copied = document.execCommand('copy');
+            document.body.removeChild(textArea);
+
+            if (!copied) {
+                return;
+            }
+
+            const { id, resource } = pending;
+            pending = null;
+
+            fetch(`https://${resource}/nui:clipboard_dui:copied`, {
+                headers: { "Content-Type": "application/json" },
+                method: "POST",
+                body: JSON.stringify({ id })
+            });
+        };
+
+        let lastCopyId = null;
+
+        window.addEventListener('message', e => {
+            if (e.data?.id === undefined || e.data.id === lastCopyId) {
+                return;
+            }
+
+            lastCopyId = e.data.id;
+            pending = e.data;
+            tryCopy();
+        });
+
+        window.addEventListener('mouseup', tryCopy);
+    </script>
+</body>
+</html>

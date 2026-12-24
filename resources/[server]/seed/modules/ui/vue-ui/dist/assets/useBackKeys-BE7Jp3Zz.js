@@ -1,0 +1,1 @@
+import{ao as e,es as t,ms as n,ts as r}from"./index-Dth1_32w.js";function i(i){r(i.enabled),n(window,`keydown`,n=>{n.key!==`Escape`&&!i.extra?.includes(n.key)||n.defaultPrevented||n.repeat||n.ctrlKey||n.altKey||n.metaKey||i.enabled()&&(!e(n.target)||t())&&(n.preventDefault(),i.back())})}export{i as t};

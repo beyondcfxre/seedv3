@@ -1,0 +1,1 @@
+var e=e=>typeof e==`string`?`https://docs-backend.fivem.net/vehicles/${e.toLowerCase()}.webp`:``;export{e as t};

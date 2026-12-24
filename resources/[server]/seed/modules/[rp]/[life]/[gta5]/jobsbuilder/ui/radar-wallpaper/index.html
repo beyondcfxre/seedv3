@@ -1,0 +1,43 @@
+<!--
+  @SEED_LICENSE_HEADER
+  Copyright (c) 2025 SEED Project. All rights reserved.
+
+  This software is proprietary and confidential.
+  Unauthorized copying of this file, via any medium is strictly prohibited.
+  Use is subject to license terms and written authorization from SLANTING STUDIOS.
+-->
+
+<!doctype html>
+<html lang="">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Radar</title>
+
+        <style>
+            body {
+                background-image: url("radar.png");
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+        </style>
+    </head>
+
+    <body>
+        <script>
+            window.addEventListener("keydown", (e) => {
+                const key = e.key;
+                if (key === "e" || key == "Escape") {
+                    window.postMessage({
+                        action: "close",
+                    });
+                } else if (key === "ArrowLeft" || key == "ArrowRight") {
+                    window.postMessage({
+                        action: "move",
+                        isLeft: key === "ArrowLeft",
+                    });
+                }
+            });
+        </script>
+    </body>
+</html>

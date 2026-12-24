@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Headbag GTA 5</title>
+    <style>
+        .blind {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black url(headbag.webp) no-repeat center center;
+            background-size: cover;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .blind.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="blind"></div>
+    <script>
+        window.addEventListener('message', (event) => {
+            if (event.data.type == 'show') {
+                if(event.data.value) {
+                    document.querySelector('.blind').classList.add('active');
+                } else {
+                    document.querySelector('.blind').classList.remove('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

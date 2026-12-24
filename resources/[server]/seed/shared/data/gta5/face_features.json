@@ -1,0 +1,301 @@
+[
+	{
+		"idY": 6,
+		"idX": 7,
+		"gridType": "A",
+		"gxtName": "FACE_F_BROW",
+		"icon": "face-brow",
+		"gxtUpName": "FACE_F_UP_B",
+		"gxtDownName": "FACE_F_DOWN_B",
+		"gxtLeftName": "FACE_F_IN_B",
+		"gxtRightName": "FACE_F_OUT_B",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P3_0",
+				"x": 0.9,
+				"y": 0.6
+			},
+			{
+				"gxtName": "FACE_F_P3_1",
+				"x": 0.3,
+				"y": 0.5
+			}
+		]
+	},
+	{
+		"idX": 11,
+		"gridType": "H",
+		"gxtName": "FACE_F_EYES",
+		"icon": "eye",
+		"gxtLeftName": "FACE_F_SQUINT",
+		"gxtRightName": "FACE_F_WIDE_E",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P6_0",
+				"x": 0.9,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P6_1",
+				"x": 0.1,
+				"y": 0.5
+			}
+		]
+	},
+	{
+		"idY": 1,
+		"idX": 0,
+		"gridType": "A",
+		"gxtName": "FACE_F_NOSE",
+		"icon": "face-nose",
+		"gxtUpName": "FACE_F_UP_N",
+		"gxtDownName": "FACE_F_DOWN_N",
+		"gxtLeftName": "FACE_F_NAR_N",
+		"gxtRightName": "FACE_F_WIDE_N",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P0_0",
+				"x": 0.9,
+				"y": 0.75
+			},
+			{
+				"gxtName": "FACE_F_P0_1",
+				"x": 0.1,
+				"y": 0.25
+			}
+		]
+	},
+	{
+		"idY": 3,
+		"idX": 2,
+		"gridType": "A",
+		"gxtName": "FACE_F_NOSEP",
+		"icon": "face-nose-profile",
+		"gxtUpName": "FACE_F_CROOK",
+		"gxtDownName": "FACE_F_CURV",
+		"gxtLeftName": "FACE_F_LONG",
+		"gxtRightName": "FACE_F_SHORT",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P1_0",
+				"x": 0.6,
+				"y": 0.1
+			},
+			{
+				"gxtName": "FACE_F_P1_1",
+				"x": 0.4,
+				"y": 0.9
+			}
+		]
+	},
+	{
+		"idY": 4,
+		"idX": 5,
+		"gridType": "A",
+		"gxtName": "FACE_F_NOSET",
+		"icon": "face-nose-tip",
+		"gxtUpName": "FACE_F_TIPU",
+		"gxtDownName": "FACE_F_TIPD",
+		"gxtLeftName": "FACE_F_BRL",
+		"gxtRightName": "FACE_F_BRR",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P2_0",
+				"x": 0.1,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P2_1",
+				"x": 0.5,
+				"y": 0.15
+			}
+		]
+	},
+	{
+		"idY": 8,
+		"idX": 9,
+		"gridType": "A",
+		"gxtName": "FACE_F_CHEEK",
+		"icon": "face-cheekbones",
+		"gxtUpName": "FACE_F_UP_CHEE",
+		"gxtDownName": "FACE_F_DOWN_C",
+		"gxtLeftName": "FACE_F_IN_C",
+		"gxtRightName": "FACE_F_OUT_C",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P4_0",
+				"x": 0.7,
+				"y": 0.7
+			},
+			{
+				"gxtName": "FACE_F_P4_1",
+				"x": 0.3,
+				"y": 0.3
+			}
+		]
+	},
+	{
+		"idX": 10,
+		"gridType": "H",
+		"gxtName": "FACE_F_CHEEKS",
+		"icon": "face-cheeks",
+		"gxtLeftName": "FACE_F_GAUNT",
+		"gxtRightName": "FACE_F_PUFF",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P5_0",
+				"x": 0.9,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P5_1",
+				"x": 0.1,
+				"y": 0.5
+			}
+		]
+	},
+	{
+		"idX": 12,
+		"gridType": "H",
+		"gxtName": "FACE_F_LIPS",
+		"icon": "face-lips",
+		"gxtLeftName": "FACE_F_THIN",
+		"gxtRightName": "FACE_F_FAT",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P7_0",
+				"x": 0.9,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P7_1",
+				"x": 0.1,
+				"y": 0.5
+			}
+		]
+	},
+	{
+		"idY": 14,
+		"idX": 13,
+		"gridType": "A",
+		"gxtName": "FACE_F_JAW",
+		"icon": "face-jaw",
+		"gxtUpName": "FACE_F_RND",
+		"gxtDownName": "FACE_F_SQ_J",
+		"gxtLeftName": "FACE_F_NAR_J",
+		"gxtRightName": "FACE_F_WIDE_J",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P8_0",
+				"x": 0.5,
+				"y": 0.9
+			},
+			{
+				"gxtName": "FACE_F_P8_1",
+				"x": 0.5,
+				"y": 0.1
+			}
+		]
+	},
+	{
+		"idY": 15,
+		"idX": 16,
+		"gridType": "A",
+		"gxtName": "FACE_F_CHIN",
+		"icon": "face-chin-profile",
+		"gxtUpName": "FACE_F_UP_CHIN",
+		"gxtDownName": "FACE_F_DOWN_CH",
+		"gxtLeftName": "FACE_F_IN_CH",
+		"gxtRightName": "FACE_F_OUT_CH",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P9_0",
+				"x": 0.9,
+				"y": 0.8
+			},
+			{
+				"gxtName": "FACE_F_P9_1",
+				"x": 0.15,
+				"y": 0.15
+			}
+		]
+	},
+	{
+		"idY": 18,
+		"idX": 17,
+		"gridType": "A",
+		"gxtName": "FACE_F_CHINS",
+		"icon": "face-chin",
+		"gxtUpName": "FACE_F_RDD",
+		"gxtDownName": "FACE_F_BUM",
+		"gxtLeftName": "FACE_F_SQ_CH",
+		"gxtRightName": "FACE_F_PTD",
+		"presets": [
+			{
+				"gxtName": "FACE_F_P_ST",
+				"x": 0.5,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P10_0",
+				"x": 0.85,
+				"y": 0.5
+			},
+			{
+				"gxtName": "FACE_F_P10_1",
+				"x": 0.3,
+				"y": 0.2
+			}
+		]
+	}
+]

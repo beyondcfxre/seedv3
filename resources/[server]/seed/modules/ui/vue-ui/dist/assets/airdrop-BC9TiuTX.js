@@ -1,0 +1,1 @@
+var e=[{name:`Nova`,source:1,device:`phone`},{name:`Atlas Studio`,source:2,device:`phone`},{name:`Mike`,source:3,device:`tablet`}];export{e as mockAirShareDevices};

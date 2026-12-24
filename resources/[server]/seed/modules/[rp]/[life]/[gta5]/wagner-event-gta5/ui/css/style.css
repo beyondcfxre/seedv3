@@ -1,0 +1,127 @@
+/*
+ * @SEED_LICENSE_HEADER
+ * Copyright (c) 2025 SEED Project. All rights reserved.
+ * 
+ * This software is proprietary and confidential.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ * Use is subject to license terms and written authorization from SLANTING STUDIOS.
+*/
+
+@font-face {
+    font-family: AlarmClock;
+    src: url("../fonts/alarm_clock.ttf");
+}
+@font-face {
+    font-family: Military;
+    src: url("../fonts/military.ttf");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+#video-container {
+    position: absolute;
+    z-index: 999;
+    width: 100vw;
+    height: 100vh;
+    transition: background-color 1000ms linear;
+}
+
+video {
+    position: absolute;
+    display: block;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 90%;
+}
+
+#countdown {
+    opacity: 0;
+    transition: all 1000ms linear;
+    transition-delay: 200ms;
+    position: fixed;
+    background-color: black;
+    z-index: 0;
+    top: 50%;
+    right: 50%;
+    transform: translate(25%, -25%);
+    transform-origin: center;
+    scale: 2;
+    border-radius: 6px;
+}
+
+#values-container {
+    position: relative;
+    width: 14vw;
+    height: 4vw;
+}
+
+#values-container > .values {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    inset: 0;
+    z-index: 1;
+    text-align: center;
+    font-size: 3.5vw;
+    line-height: 3.5vw;
+    font-family: "AlarmClock", sans-serif;
+    color: red;
+    filter: drop-shadow(0px 0px 7px rgba(255, 0, 0, 0.7));
+}
+
+#values-container > .defaultValues {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    inset: 0;
+    z-index: 0;
+    text-align: center;
+    font-size: 3.5vw;
+    line-height: 3.5vw;
+    font-family: "AlarmClock", sans-serif;
+    color: grey;
+    opacity: 0.3;
+}
+
+.zombie-kill {
+    display: none;
+    position: absolute;
+    right: 10px;
+}
+
+#purge-counter > img {
+    width: 236px;
+}
+
+.zombie-kill > .counter {
+    position: absolute;
+    z-index: 1;
+    top: 9.3rem;
+    right: 5.8rem;
+    width: 30%;
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: "Military", sans-serif;
+    color: #4b4a4a;
+}
+
+@-webkit-keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ffb6b6, 0 0 20px #ff6767, 0 0 30px #ff4141;
+    }
+
+    to {
+        text-shadow: 0 0 20px #ff8a8a, 0 0 30px #ff5151, 0 0 40px #ff1a1a;
+    }
+}

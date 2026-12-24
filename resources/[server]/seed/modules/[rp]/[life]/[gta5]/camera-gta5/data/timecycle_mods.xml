@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<timecycle_modifier_data version="1.000000">
+    <modifier name="seed_camera_fog" numMods="3" userFlags="0">
+        <fog_density>0.000 0.400</fog_density>
+        <fog_haze_density>0.000 0.200</fog_haze_density>
+        <fog_haze_alpha>0.000 0.500</fog_haze_alpha>
+    </modifier>
+</timecycle_modifier_data>

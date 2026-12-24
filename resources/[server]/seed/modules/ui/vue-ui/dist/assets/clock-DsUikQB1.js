@@ -1,0 +1,1 @@
+var e=[{id:1,hours:7,minutes:0,label:`Wake up`,enabled:!0},{id:2,hours:8,minutes:0,label:`Work`,enabled:!1},{id:3,hours:12,minutes:0,label:`Lunch`,enabled:!1},{id:4,hours:18,minutes:0,label:`Dinner`,enabled:!1},{id:5,hours:22,minutes:0,label:`Bed Time`,enabled:!1}];export{e as mockAlarms};

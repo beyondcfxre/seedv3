@@ -1,0 +1,1 @@
+var e=`.check{border:calc(.125 * var(--phone-rem)) solid var(--phone-color-grey);width:calc(1.25 * var(--phone-rem));height:calc(1.25 * var(--phone-rem));border-radius:50%;justify-content:center;align-items:center;display:flex}.check.checked{background-color:var(--phone-color-blue)}.check.checked svg{color:#fff;font-size:calc(1 * var(--phone-rem))}`;export{e as default};

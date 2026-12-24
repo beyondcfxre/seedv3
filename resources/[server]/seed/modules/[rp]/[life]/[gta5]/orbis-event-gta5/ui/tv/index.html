@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        html, body, video { width: 100%; height: 100%; margin: 0; border: 0; overflow: hidden; background: #000; }
+    </style>
+</head>
+<body>
+    <video id="video" playsinline preload="auto"></video>
+    <script>
+        const video = document.getElementById('video');
+        const videoUrl = 'https://cdn.slanting.io/global/seed/events/orbis/easteregg.mp4';
+        let lastRequestId = null;
+        let replayTimeout = null;
+
+        function playVideo() {
+            clearTimeout(replayTimeout);
+            video.src = videoUrl;
+            video.currentTime = 0;
+            video.play().catch(() => {
+                video.muted = true;
+                return video.play();
+            });
+        }
+
+        function stopVideo() {
+            clearTimeout(replayTimeout);
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+        }
+
+        video.addEventListener('ended', () => {
+            replayTimeout = setTimeout(() => {
+                playVideo();
+            }, 3000);
+        });
+
+        window.addEventListener('message', (event) => {
+            if (event.data.action === 'stop') {
+                stopVideo();
+            } else if (event.data.action === 'play') {
+                if (event.data.requestId === lastRequestId) {
+                    return;
+                }
+
+                lastRequestId = event.data.requestId;
+                playVideo();
+            }
+        });
+    </script>
+</body>
+</html>

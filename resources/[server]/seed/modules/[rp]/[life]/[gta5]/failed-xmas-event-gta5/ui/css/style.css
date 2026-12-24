@@ -1,0 +1,136 @@
+/*
+ * @SEED_LICENSE_HEADER
+ * Copyright (c) 2025 SEED Project. All rights reserved.
+ * 
+ * This software is proprietary and confidential.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ * Use is subject to license terms and written authorization from SLANTING STUDIOS.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Swash&family=Mountains+of+Christmas:wght@400;700&family=Roboto&display=swap');
+
+:root {
+    --white-color: #f3f3f3;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#app {
+    display: block;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background: url('../assets/background.webp') no-repeat center center fixed;
+    background-size: cover;
+    #background-color: #D9EAFD;
+    user-select: none;
+    font-family: "Mountains of Christmas", serif;
+}
+
+.buttons {
+    display: flex;
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0;
+    color: var(--white-color);
+    width: 18vw;
+    height: 5vw;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: "Luckiest Guy", serif;
+    font-size: 1.5vw;
+    gap: 15px;
+    white-space: nowrap;
+}
+
+button:hover {
+    color: #e3e3e3;
+}
+
+.green-btn {
+    background-color: #46d000;
+    transition-duration: 0.2s;
+}
+
+.green-btn:hover {
+    background-color: #3bb600;
+}
+
+.red-btn {
+    background-color: #ee2200;
+    transition-duration: 0.2s;
+}
+
+.red-btn:hover {
+    background-color: #d22200;
+}
+
+h1 {
+    position: absolute;
+    color: var(--white-color);
+    text-shadow: 0 0 13px #000000;
+    font-size: 4vw;
+}
+
+span {
+    display: inline-block;
+}
+
+@keyframes rotation {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes img-rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(40deg);
+    }
+
+    40% {
+        transform: rotate(0deg);
+    }
+}
+
+.snowflake {
+    animation: rotation 1s infinite linear;
+}
+
+.button-img {
+    width: 15%;
+    animation: img-rotation 2s infinite linear;
+}
+
+.text-wrapper {
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    white-space: nowrap;
+    top: 25%;
+    left: 50%;
+}

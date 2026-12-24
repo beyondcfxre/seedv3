@@ -1,0 +1,87 @@
+<!--
+  @SEED_LICENSE_HEADER
+  Copyright (c) 2025 SEED Project. All rights reserved.
+  
+  This software is proprietary and confidential.
+  Unauthorized copying of this file, via any medium is strictly prohibited.
+  Use is subject to license terms and written authorization from SLANTING STUDIOS.
+-->
+
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <link href="css/app.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <div class="wrapper" id="doc_wrapper" style="display: none;">
+            <section class="crestContainer">
+                <img id="doc_crest" class="crestElement" src="img/crest-lsc.webp" alt="" />
+            </section>
+
+            <div class="main">
+                <section class="header">
+                    <h3 class="header_title" id="doc_name">Carte d'identité</h3>
+                    <h2 class="header_subTitle" id="doc_issuer">Government of Los Santos County</h2>
+                </section>
+
+                <section class="body">
+                    <div class="bodyPhotoContainer">
+                        <img id="doc_photo" class="bodyPhotoElement" alt="" />
+                    </div>
+
+                    <div class="bodyInformationsWrapper">
+                        <div class="bodyInformationsContainer">
+                            <div class="infoCellColumn">
+                                <div class="singleInfoCellContainer">
+                                    <p data-label="lastname">Nom</p>
+                                    <p id="doc_lastname">Cena</p>
+                                </div>
+                                <div class="singleInfoCellContainer">
+                                    <p data-label="sex">Sexe</p>
+                                    <p id="doc_sex">M</p>
+                                </div>
+                                <div class="singleInfoCellContainer">
+                                    <p data-label="height">Taille</p>
+                                    <p id="doc_height">1.80m</p>
+                                </div>
+                            </div>
+                            <div class="infoCellColumn" id="second_column">
+                                <div class="singleInfoCellContainer">
+                                    <p data-label="firstname">Prénom</p>
+                                    <p id="doc_firstname">John</p>
+                                </div>
+                                <div class="singleInfoCellContainer">
+                                    <p data-label="dob">Date de naissance</p>
+                                    <p id="doc_dob">04.10.2000</p>
+                                </div>
+                                <div class="singleInfoCellContainer">
+                                    <p data-label="pob">Lieu de naissance</p>
+                                    <p id="doc_pob">Los Santos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="footer">
+                    <div class="singleInfoCellContainer footerCell">
+                        <p data-label="createdAt">Date de création</p>
+                        <p id="doc_createdDate">04.10.2027</p>
+                    </div>
+                    <div class="singleInfoCellContainer footerCell">
+                        <p data-label="expireAt">Date d'expiration</p>
+                        <p id="doc_expireDate">04.10.2027</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <script src="nui://game/ui/jquery.js" type="text/javascript"></script>
+        <script src="https://kit.fontawesome.com/8b54cfd3bc.js" crossorigin="anonymous" defer></script>
+        <script src="js/app.js" type="text/javascript"></script>
+    </body>
+</html>

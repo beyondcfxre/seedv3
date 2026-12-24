@@ -1,0 +1,1 @@
+var e=(e,t,n)=>`https://cdn.slanting.io/global/unityrp/appearance/${e}${n===`female`?`_female`:``}/${t}.webp`;export{e as t};

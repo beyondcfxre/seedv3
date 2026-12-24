@@ -1,0 +1,1 @@
+var e={pack:{id:`unity-1-demo`,label:`Unity`,theme:`unity-1`,accentColor:`#f5b942`,cards:[{id:`card_demo_1`,mainImg:`https://cdn.slanting.io/servers/938j2x/card-boosters/common/1.webp`,title:`Ak July`},{id:`card_demo_2`,mainImg:`https://cdn.slanting.io/servers/7t03b3/card-boosters/common/1.webp`,title:`2PAC la légende`}]}};export{e as BOOSTER_PACKS_SEED};

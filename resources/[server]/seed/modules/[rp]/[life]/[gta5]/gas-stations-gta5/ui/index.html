@@ -1,0 +1,248 @@
+<!doctype html>
+<!--
+  @SEED_LICENSE_HEADER
+  Copyright (c) 2025 SEED Project. All rights reserved.
+
+  This software is proprietary and confidential.
+  Unauthorized copying of this file, via any medium is strictly prohibited.
+  Use is subject to license terms and written authorization from SLANTING STUDIOS.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Pump display</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600&display=swap');
+
+        :root {
+            --price: #00F9BE;
+            --price-glow: rgba(0, 249, 190, 0.45);
+            --fuel: #FF9F1A;
+            --fuel-glow: rgba(255, 159, 26, 0.45);
+            --digit-w: 50px;
+            --digit-h: 70px;
+            --roll: 240ms;
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: transparent;
+            font-family: 'Barlow Condensed', 'Poppins', system-ui, sans-serif;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .panel {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            padding: 12px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            border-radius: 28px;
+            background: rgba(5, 7, 10, 0.88);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.7);
+        }
+
+        .price {
+            --tone: var(--price);
+            --glow: var(--price-glow);
+        }
+
+        .fuel {
+            --tone: var(--fuel);
+            --glow: var(--fuel-glow);
+        }
+
+        .label {
+            color: var(--tone);
+            font-size: 30px;
+            line-height: 32px;
+            letter-spacing: 0.06em;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 4px;
+        }
+
+        .digit {
+            position: relative;
+            width: var(--digit-w);
+            height: var(--digit-h);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-sizing: border-box;
+            overflow: hidden;
+            color: var(--tone);
+            font-size: 64px;
+            line-height: var(--digit-h);
+            text-align: center;
+        }
+
+        .digit span {
+            position: absolute;
+            inset: 0;
+            will-change: transform, opacity;
+            text-shadow: 0 0 14px var(--glow), 0 2px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        .digit.sign, .digit.unit {
+            width: 38px;
+            background: transparent;
+            border-color: transparent;
+        }
+
+        .dot {
+            width: 12px;
+            color: var(--tone);
+            font-size: 64px;
+            text-align: center;
+            line-height: var(--digit-h);
+            text-shadow: 0 0 14px var(--glow);
+        }
+
+        .enter {
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        .rolling {
+            transition: transform var(--roll) cubic-bezier(0.22, 1, 0.36, 1), opacity var(--roll) ease-out;
+        }
+
+        .rest {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .leave {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="panel">
+    <div class="price">
+        <div class="label" id="label-price">Price</div>
+        <div class="row" id="price"></div>
+    </div>
+    <div class="fuel">
+        <div class="label" id="label-fuel">Fuel</div>
+        <div class="row" id="fuel"></div>
+    </div>
+</div>
+
+<script>
+    'use strict';
+
+    const ROLL_MS = 240;
+
+    function createDigit(parent, className) {
+        const cell = document.createElement('div');
+        cell.className = `digit ${className || ''}`.trim();
+        parent.appendChild(cell);
+
+        let current = null;
+
+        return {
+            set(value) {
+                if (value === current) {
+                    return;
+                }
+
+                const next = document.createElement('span');
+                next.textContent = value;
+                next.className = current === null ? 'rest' : 'enter';
+                cell.appendChild(next);
+
+                if (current !== null) {
+                    const old = cell.querySelector('span:not(.enter):not(.leave)');
+
+                    void next.offsetWidth;
+
+                    next.classList.add('rolling', 'rest');
+                    next.classList.remove('enter');
+
+                    if (old) {
+                        old.classList.add('rolling', 'leave');
+                        old.classList.remove('rest');
+                        setTimeout(() => old.remove(), ROLL_MS + 60);
+                    }
+                }
+
+                current = value;
+            }
+        };
+    }
+
+    function createRow(parent, width, prefix, suffix, decimals) {
+        parent.replaceChildren();
+
+        if (prefix) {
+            createDigit(parent, 'sign').set(prefix);
+        }
+
+        const digits = [];
+
+        for (let i = 0; i < width; i++) {
+            if (decimals > 0 && i === width - decimals) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.textContent = '.';
+                parent.appendChild(dot);
+            }
+
+            digits.push(createDigit(parent));
+        }
+
+        if (suffix) {
+            createDigit(parent, 'unit').set(suffix);
+        }
+
+        return {
+            set(value) {
+                const text = String(Math.max(0, Math.round(value * 10 ** decimals))).padStart(width, '0').slice(-width);
+
+                for (let i = 0; i < width; i++) {
+                    digits[i].set(text[i]);
+                }
+            }
+        };
+    }
+
+    const price = createRow(document.getElementById('price'), 5, '$', null, 0);
+    const fuel = createRow(document.getElementById('fuel'), 4, null, 'L', 1);
+
+    price.set(0);
+    fuel.set(0);
+
+    window.addEventListener('message', (event) => {
+        const data = event.data;
+
+        if (!data || data.action !== 'set') {
+            return;
+        }
+
+        if (data.labels) {
+            document.getElementById('label-price').textContent = data.labels.price;
+            document.getElementById('label-fuel').textContent = data.labels.fuel;
+        }
+
+        price.set(data.amount);
+        fuel.set(data.liters);
+    });
+</script>
+</body>
+</html>
